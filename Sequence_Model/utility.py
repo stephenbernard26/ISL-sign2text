@@ -1,8 +1,7 @@
 """
-Author: Sandeep Kumar Suresh
-        EE23S059
+Author: Sandeep Kumar Suresh (EE23S059) 
+        and Stephen L (CS22S026)
         
-
 This file contains all the utilty fuction 
 
 """
@@ -36,6 +35,8 @@ if torch.cuda.is_available():
     device = "cuda" 
 else:  
     device = "cpu"  
+
+from npy_augment import augment_npy
 
 # device = torch.device('cpu')
 
@@ -225,8 +226,6 @@ class Vector_models():
         # hidden_dim = config['inference']["hidden_dim"]
 
         if shift_orgin:
-
-
             self.models = {}
             self.model_configs = {
                 "right_fingertips_orientation": "/4TBHD/ISL/CodeBase/Model_Dir/vector_models/54keypoints_shifted_origin/right_fingertips_orientation.h5",
@@ -819,6 +818,8 @@ def construct_npy_dictionary(config, npy_base_dir, test_data_path, npy_pickle_pa
     
     with open(npy_pickle_path, 'wb') as f:
         pickle.dump(dict(npy_dict), f)
+
+    augment_npy(npy_pickle_path)
 
 
 def balance_classes(df, target_column):
