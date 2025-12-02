@@ -1,1 +1,1 @@
-Indian Sign Language Demo for Sign to Text
+**Indian Sign Language Demo for Sign to Text**
