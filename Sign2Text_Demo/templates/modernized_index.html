@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-to-Text</title>
+<link rel="icon" type="image/png" href="static/images.png">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    background: linear-gradient(135deg, #e0f7fa, #fbfafc);
+    color: #111827;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 15px;
+    overflow-x: hidden;
+  }
+
+  /* Project Title Card (Improved with Blur) */
+  .project-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.7); /* semi-transparent background */
+    backdrop-filter: blur(10px); /* blur content behind */
+    border: 1px solid #61a0f1;
+    border-radius: 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    padding: 10px;
+    text-align: center;
+    transition: all 0.1s ease;
+    z-index: 1000;
+  }
+
+  .project-card h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+  }
+
+  .desktop-title { display: block; }
+  .mobile-title { display: none; }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap;
+  }
+
+  .left-col, .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-top: 40px;
+  }
+
+  .left-col { flex: 1.1; align-items: center; min-width: 340px; }
+  .right-col { flex: 0.9; min-width: 300px; align-items: center; }
+
+  /* Webcam Container */
+  .webcam-container {
+    background: #ffffffdd;
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .webcam-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #0f172a;
+  }
+
+  .webcam-icon {
+    font-size: 1.2rem;
+    color: #0891b2;
+  }
+
+  video#webcam {
+    width: 90%;
+    border-radius: 16px;
+    border: 2px solid #d1d5db;
+    background: #000;
+    max-height: 500px;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+
+  video#webcam.recording {
+    box-shadow: 0 0 25px rgba(255, 117, 117, 0.4);
+    border-color: #ff6c6c;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+  }
+
+  select, button, label { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; }
+
+  select {
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    cursor: pointer;
+    background: #ffffff;
+  }
+
+  select:hover { border-color: #06b6d4; }
+
+  button {
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, #06b6d4, #0891b2);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 6px 12px rgba(6,182,212,0.25);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(6,182,212,0.35);
+  }
+
+  button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #0f172a;
+  }
+
+  /* Prediction Cards */
+  .prediction-card {
+    background: #ffffffdd;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .prediction-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #0f172a;
+  }
+
+  .prediction-title .icon {
+    font-size: 1.2rem;
+    color: #0891b2;
+  }
+
+  #resultContainer {
+    background: linear-gradient(90deg, #06b6d4, #0891b2);
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    min-height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    word-break: break-word;
+  }
+
+  .top3-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .top3-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    height: 50px;
+    background: linear-gradient(90deg, #06b6d4, #0891b2);
+    color: #fff;
+  }
+
+  .top3-item.centered {
+    justify-content: center;
+    height: 60px;
+  }
+
+  /* Loader animation */
+  .loader {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .loader span {
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: bounce 0.6s infinite alternate;
+  }
+
+  .loader span:nth-child(2) { animation-delay: 0.2s; }
+  .loader span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    from { transform: translateY(0); opacity: 0.6; }
+    to { transform: translateY(-8px); opacity: 1; }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    img.corner-image { width: 50px; }
+    .desktop-title { display: none; }
+    .mobile-title { display: block; }
+    .project-card { padding: 20px; margin-bottom: 30px; }
+    .project-card h1 { font-size: 1.6rem; }
+    .layout { flex-direction: column; gap: 20px; }
+    .left-col, .right-col { min-width: 100%; align-items: center; }
+    video#webcam { max-height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="project-card">
+  <h1 class="desktop-title">Sign-to-Text</h1>
+  <h1 class="mobile-title">Sign-to-Text</h1>
+</div>
+
+<div class="layout">
+  <div class="left-col">
+    <div class="webcam-container">
+      <div class="webcam-text">
+        <i class="fa-solid fa-video webcam-icon"></i>
+        <span>Media Capture</span>
+      </div>
+      <video id="webcam" autoplay playsinline></video>
+      <div class="controls">
+        <label for="recordDuration">Recording Duration:</label>
+        <select id="recordDuration">
+          <option value="3">3s</option>
+          <option value="4">4s</option>
+          <option value="5" selected>5s</option>
+          <option value="8">8s</option>
+          <option value="10">10s</option>
+        </select>
+        <button id="startRecordButton"><i class="fa-solid fa-circle-dot"></i> Record</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-col">
+    <div class="prediction-card" id="topPredictionCard">
+      <div class="prediction-title">
+        <i class="fa-solid fa-bullseye icon"></i>
+        <span>Top Prediction</span>
+      </div>
+      <div id="resultContainer"><span id="statusText">Start to Record</span></div>
+    </div>
+
+    <div class="prediction-card" id="top3PredictionCard">
+      <div class="prediction-title">
+        <i class="fa-solid fa-ranking-star icon"></i>
+        <span>Top 3 Predictions</span>
+      </div>
+      <div id="top3List" class="top3-list">
+        <div class="top3-item centered"><span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const video = document.getElementById('webcam');
+  const startBtn = document.getElementById('startRecordButton');
+  const durationSelect = document.getElementById('recordDuration');
+  const resultContainer = document.getElementById("resultContainer");
+  const top3List = document.getElementById("top3List");
+
+  let mediaRecorder, recordedChunks = [], stream = null;
+
+  try {
+    const constraints = { video: { facingMode: "environment" } };
+    try { stream = await navigator.mediaDevices.getUserMedia(constraints); }
+    catch { stream = await navigator.mediaDevices.getUserMedia({ video: true }); }
+    video.srcObject = stream;
+  } catch {
+    resultContainer.textContent = "Camera unavailable.";
+    startBtn.disabled = true;
+  }
+
+  startBtn.addEventListener('click', () => {
+    if (!stream) return;
+    const duration = parseInt(durationSelect.value,10)*1000;
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => recordedChunks.push(e.data);
+    mediaRecorder.onstop = handleStop;
+    mediaRecorder.start();
+
+    startBtn.disabled = true;
+    durationSelect.disabled = true;
+    video.classList.add("recording");
+
+    resultContainer.innerHTML = `<div class="loader"><span></span><span></span><span></span></div>`;
+    top3List.innerHTML = `<div class="top3-item centered"><div class="loader"><span></span><span></span><span></span></div></div>`;
+
+    setTimeout(() => { if(mediaRecorder.state==="recording") mediaRecorder.stop(); }, duration);
+  });
+
+  function handleStop() {
+    video.classList.remove("recording");
+    startBtn.textContent = "Predicting..."
+    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+    uploadVideo(blob);
+  }
+
+  async function uploadVideo(blob) {
+    const formData = new FormData();
+    formData.append('video', blob, 'captured_video.webm');
+
+    resultContainer.innerHTML = `<div class="loader"><span></span><span></span><span></span></div>`;
+    top3List.innerHTML = `<div class="top3-item centered"><div class="loader"><span></span><span></span><span></span></div></div>`;
+
+    try {
+      const res = await fetch('/upload_video', { method:'POST', body:formData });
+      if(!res.ok) throw new Error("Server error");
+      const data = await res.json();
+
+      resultContainer.textContent = data.prediction || "No prediction";
+      top3List.innerHTML = data.top3 && data.top3.length ?
+        data.top3.map((label,i)=>`<div class="top3-item"><span class="rank">${i+1}</span>&nbsp;&nbsp;<span>${label}</span></div>`).join('')
+        : '<div class="top3-item centered"><span>No predictions available</span></div>';
+    } catch {
+      resultContainer.textContent = "Error uploading video.";
+      top3List.innerHTML = '<div class="top3-item centered"><span>Error predicting</span></div>';
+    }
+    finally {
+    //Correctly re-enable buttons after upload completes or fails
+    startBtn.disabled = false;
+    durationSelect.disabled = false;
+    startBtn.innerHTML = '<i class="fa-solid fa-circle-dot"></i> Record';
+
+    }
+  }
+});
+</script>
+</body>
+</html>

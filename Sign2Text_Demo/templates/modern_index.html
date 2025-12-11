@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISL Live Recognition</title>
+<style>
+  /* --- GLOBAL --- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background: linear-gradient(to bottom right, #f0f4f8, #d9e2ec);
+    color: #111827;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #0f172a;
+  }
+
+  /* --- LAYOUT --- */
+  .layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap;
+  }
+
+  .left-col, .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .left-col { flex: 1.1; min-width: 350px; align-items: center; }
+  .right-col { flex: 0.9; min-width: 300px; }
+
+  /* --- WEBCAM --- */
+  .webcam-container {
+    width: 100%;
+    background: #ffffffdd;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 12px 25px rgba(70, 70, 70, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+  video#webcam {
+    width: 95%;
+    max-height: 500px;
+    border-radius: 16px;
+    border: 2px solid #e5e7eb;
+    background: #000;
+    object-fit: cover;
+    box-shadow: 0 0 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+  video#webcam.recording {
+    border-color: #ff6c6c;
+    box-shadow: 0 0 30px rgba(255, 117, 117, 0.4);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  select, button {
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+  }
+  select:hover { border-color: #06b6d4; }
+  button {
+    background: linear-gradient(90deg, #06b6d4, #0891b2);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 6px 12px rgba(6,182,212,0.25);
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(6,182,212,0.35); }
+  button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+  /* --- PREDICTION CARDS --- */
+  .prediction-card {
+    background: #ffffffdd;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+  .prediction-card.show { opacity: 1; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+
+  .prediction-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  #resultContainer {
+    background: #f3f4f6;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    min-height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    word-break: break-word;
+    transition: all 0.3s ease;
+  }
+
+  .top3-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .top3-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 14px;
+    padding: 14px 18px;
+    gap: 12px;
+  }
+  .top3-item:hover {
+    background: #e0f2fe;
+    transform: scale(1.02);
+  }
+
+  .rank {
+    color: #0891b2;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+
+  /* --- Loader --- */
+  .loader { display: flex; justify-content: center; gap: 6px; }
+  .loader span {
+    width: 12px; height: 12px;
+    background: #06b6d4;
+    border-radius: 50%;
+    animation: bounce 0.6s infinite alternate;
+  }
+  .loader span:nth-child(2) { animation-delay: 0.2s; }
+  .loader span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { from { transform: translateY(0); opacity: 0.6; } to { transform: translateY(-8px); opacity:1;} }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; align-items: center; }
+    .left-col, .right-col { width: 100%; }
+    video#webcam { width: 95%; }
+  }
+</style>
+</head>
+<body>
+
+<h1>INDIAN SIGN LANGUAGE LIVE RECOGNITION</h1>
+
+<div class="layout">
+  <!-- LEFT: Webcam -->
+  <div class="left-col">
+    <div class="webcam-container">
+      <video id="webcam" autoplay playsinline></video>
+      <div class="controls">
+        <label for="recordDuration" style="font-weight:600;">Duration:</label>
+        <select id="recordDuration">
+          <option value="3">3s</option>
+          <option value="5" selected>5s</option>
+          <option value="8">8s</option>
+          <option value="10">10s</option>
+        </select>
+        <button id="startRecordButton">Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Predictions -->
+  <div class="right-col">
+    <div class="prediction-card" id="topPredictionCard">
+      <h2>Top Prediction</h2>
+      <div id="resultContainer">
+        <span id="statusText">Select duration and start recording</span>
+      </div>
+    </div>
+
+    <div class="prediction-card" id="top3PredictionCard">
+      <h2>Top 3 Predictions</h2>
+      <div id="top3List" class="top3-list">
+        <div class="top3-item"><span>Waiting for recording...</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const videoElement = document.getElementById('webcam');
+  const startButton = document.getElementById('startRecordButton');
+  const durationSelect = document.getElementById('recordDuration');
+  const resultContainer = document.getElementById("resultContainer");
+  const top3List = document.getElementById("top3List");
+  const topPredictionCard = document.getElementById("topPredictionCard");
+  const top3PredictionCard = document.getElementById("top3PredictionCard");
+
+  let mediaRecorder, recordedChunks = [], stream = null;
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    videoElement.srcObject = stream;
+  } catch (err) {
+    console.error("Camera error:", err);
+    resultContainer.textContent = "Camera unavailable.";
+    startButton.disabled = true;
+    return;
+  }
+
+  startButton.addEventListener('click', () => {
+    if (!stream) return;
+    const duration = parseInt(durationSelect.value, 10) * 1000;
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => recordedChunks.push(e.data);
+    mediaRecorder.onstop = handleStop;
+    mediaRecorder.start();
+
+    startButton.disabled = true;
+    durationSelect.disabled = true;
+    videoElement.classList.add("recording");
+
+    resultContainer.innerHTML = `<div class="loader"><span></span><span></span><span></span></div>`;
+    top3List.innerHTML = '';
+
+    setTimeout(() => {
+      if (mediaRecorder.state === "recording") mediaRecorder.stop();
+    }, duration);
+  });
+
+  function handleStop() {
+    startButton.disabled = false;
+    durationSelect.disabled = false;
+    videoElement.classList.remove("recording");
+    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+    uploadVideo(blob);
+  }
+
+  async function uploadVideo(blob) {
+    const formData = new FormData();
+    formData.append('video', blob, 'captured_video.webm');
+    resultContainer.innerHTML = `<div class="loader"><span></span><span></span><span></span></div>`;
+
+    try {
+      const res = await fetch('/upload_video', { method: 'POST', body: formData });
+      if (!res.ok) throw new Error("Server error");
+      const data = await res.json();
+
+      resultContainer.textContent = data.prediction || "No prediction";
+
+      if (data.top3 && data.top3.length) {
+        top3List.innerHTML = data.top3.map((label, i) =>
+          `<div class="top3-item"><span class="rank">${i+1}.</span><span>${label}</span></div>`
+        ).join('');
+      } else {
+        top3List.innerHTML = `<div class="top3-item"><span>No predictions available</span></div>`;
+      }
+      topPredictionCard.classList.add("show");
+      top3PredictionCard.classList.add("show");
+
+    } catch (err) {
+      console.error(err);
+      resultContainer.textContent = "Error uploading video.";
+    }
+  }
+});
+</script>
+
+</body>
+</html>
