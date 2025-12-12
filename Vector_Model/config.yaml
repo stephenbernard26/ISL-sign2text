@@ -1,0 +1,271 @@
+paths:
+  dataset_dir: "/4TBHD/ISL/test_multi_thread"
+  save_directory: "./test_mult_all/keypoints_test"
+  frame_output_folder: "./test_mult_all/onlyface_test"
+
+# filters:
+#   face_filter: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+#   pose_filter: [11, 12, 13, 14, 15, 16]
+#   lh_filter: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+#   rh_filter: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+
+
+# TODO Add 23,34 pose points to filtermapping. Unless this is done we get ony (52 ,2) feature vector
+
+filters:
+  face_filter: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+  pose_filter: [11, 12, 13, 14, 15, 16, 23, 24]
+  lh_filter: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]   # [5,9,13,17] -> [26,29,32,35]
+  rh_filter: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]  # [5,9,13,17] -> [42,45,48,51]
+
+filter_mapping:
+
+  #Landmarks:index number
+  face_filter:
+    4: 0
+    13: 1
+    33: 2
+    68: 3
+    93: 4
+    133: 5
+    151: 6
+    175: 7
+    207: 8
+    263: 9
+    298: 10
+    362: 11
+    427: 12
+    454: 13
+
+  pose_filter:
+    11: 14 #left shoulder
+    12: 15 #Right shoulder
+    13: 16 #Left elbow
+    14: 17 #Right elbow
+    15: 18 #Left wrist
+    16: 19 #Right wrist
+    23: 20 #left hip
+    24: 21 #Right hip
+
+  left_hand_filter:
+    0: 22
+    1: 23
+    2: 24
+    4: 25
+    5: 26
+    6: 27
+    8: 28
+    9: 29
+    10: 30
+    12: 31
+    13: 32
+    14: 33
+    16: 34
+    17: 35
+    18: 36
+    20: 37
+
+  right_hand_filter:
+    0: 38
+    1: 39
+    2: 40
+    4: 41
+    5: 42
+    6: 43
+    8: 44
+    9: 45
+    10: 46
+    12: 47
+    13: 48
+    14: 49
+    16: 50
+    17: 51
+    18: 52
+    20: 53
+
+
+# feature_indices:  
+  # left_arm_folded:
+  #   # # pose: [11,13,15]
+  #   # pose: [11, 12, 13, 14, 15, 16, 23, 24 ]
+  #   # left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   # face: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+  #   # # rh_filter: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   pose: [11,13,15]
+ 
+  # left_forearm_orientation:
+  #   # pose: [13,15]
+  #   # left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   pose: [13,15]
+  #   left_hand : [0]
+ 
+  # left_elbow_orientation:
+  #   # pose: [11,13]
+  #   # left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   pose : [11,13]
+  #   left_hand : [0]
+ 
+  # left_hand_position_along_body:
+  #   pose: [11,12,13,23,24]
+  #   left_hand: [0,4,8,12,16,20]
+  #   face: [175]
+ 
+  # left_fingertips_orientation:
+  #   # left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   left_hand: [0, 1, 2, 4, 5, 8, 9, 12, 13, 16, 17, 20]
+ 
+  # left_palm_position:
+  #   left_hand: [0, 2, 5, 9, 13, 17]
+ 
+  # left_fingers_joined:
+  #   # left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   left_hand: [0, 1, 2, 4, 5, 8, 9, 12, 13, 16, 17, 20]
+ 
+  # left_finger_closeness_to_face:
+  #   # pose: [11, 12, 13, 14, 15, 16, 23, 24 ]
+  #   left_hand: [0,4,8,12,16,20]
+  #   face: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+  #   # 4 -> nose, 13 ->lips,  68 -> right forehead, 93 -> right ear, 151-> centre forehead,207 -> right cheek, 
+  #   #  427 -> left cheek, 298 -> left forehead, 175 -> chin, 454 -> left ear, 33->right eye
+  #   # 133->   eye, 362 -> left eye, 263 -> left eye
+ 
+  # right_forearm_orientation:
+  #   pose: [14, 16]
+  #   right_hand: [0] #, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  # right_arm_folded:
+  #   pose: [12,14,16]
+  #   # right_hand : [0] #, 4, 8, 12, 16, 20]
+ 
+  # right_finger_closeness_to_face:
+  #   right_hand : [0, 4, 8, 12, 16, 20]
+  #   face: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+ 
+  # right_fingers_joined:
+  #   right_hand : [0, 2, 4, 5, 8, 9, 12, 13, 16, 17, 20]
+ 
+  # right_fingertips_orientation:
+  #   right_hand : [0, 4, 8, 12, 16, 20]
+   
+ 
+  # right_hand_position_along_body:
+  #   right_hand: [0, 4, 8, 12, 16, 20]
+  #   pose : [12,14,16 , 23,24]
+  #   face: [175]
+ 
+  # right_palm_position:
+  #   right_hand: [0,2,4,5,9,13,17]
+ 
+
+  # right_elbow_orientation:
+  #   pose : [12, 14]
+  #   right_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+    
+ 
+  # hands_involved:
+  #   face: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+  #   pose: [11, 12, 13, 14, 15, 16] # ,23,24]
+  #   left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   right_hand: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  # joined_hand_orientation:
+  #   face: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+  #   pose: [11, 12, 13, 14, 15, 16]
+  #   left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   right_hand: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  # hand_synchronization:
+  #   face: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+  #   pose: [11, 12, 13, 14, 15, 16] #,23, 24]
+  #   left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   right_hand: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  # relative_hand_height:
+  #   face: [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+  #   pose: [11, 12, 13, 14, 15, 16]
+  #   left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+  #   right_hand: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+    # right_hand: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+    # right_hand: [0, 1, 6, 10, 14, 18]
+
+
+################ Logical annotation ##########################
+
+feature_indices:  
+  left_arm_folded:
+   pose: [11,13,15] 
+ 
+  left_forearm_orientation:
+    pose: [13,15]
+ 
+  left_elbow_orientation:
+    pose : [11,13]
+ 
+  left_hand_position_along_body:
+    face : [151,175]
+    pose : [11, 23]
+    left_hand : [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  left_fingertips_orientation:
+    left_hand : [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+
+  left_palm_position:
+    pose : [15]
+    left_hand : [2,17]
+
+
+  left_fingers_joined:
+    left_hand : [8,20]
+
+  left_fingers_closeness_to_face:
+    face : [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+    left_hand : [2,4,5,8,9,12,13,16,17,20]
+
+  right_forearm_orientation:
+    pose : [14,16]
+
+  right_arm_folded:
+    pose : [12,14,16]
+
+  right_finger_closeness_to_face:
+    face : [4, 13, 68, 93, 151, 175, 207, 298, 427, 454, 33, 133, 362, 263]
+    right_hand : [2,4,5,8,9,12,13,16,17,20]
+
+  right_fingers_joined:
+    right_hand : [8,20]
+
+  right_fingertips_orientation:
+    right_hand : [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  right_hand_position_along_body:
+    face : [151,175]
+    pose : [12, 24]
+    right_hand : [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  right_palm_position:
+    pose : [16]
+    right_hand : [2,17]
+
+  right_elbow_orientation:
+    pose : [12, 14]
+
+ 
+  hands_involved:
+    pose : [23, 24]
+    left_hand : [0] 
+    right_hand : [0]
+
+  joined_hand_orientation:
+    left_hand: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+    right_hand: [0 , 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, 17, 18, 20]
+ 
+  hand_synchronization:
+    left_hand : [4,8,12,16,20]
+    right_hand : [4,8,12,16,20]
+
+  relative_hand_height:
+    pose : [23, 24]
+    left_hand : [0]
+    right_hand : [0]
+    

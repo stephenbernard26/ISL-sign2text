@@ -1,0 +1,1120 @@
+dropout_prob: 0.4
+
+############before adding none #################333
+# output_dim_mapping:
+ 
+#   right_arm_folded: 4 #3
+#   right_forearm_orientation: 4
+#   right_finger_closeness_to_face: 9
+#   right_fingers_joined: 2
+#   right_fingertips_orientation: 125 #10
+#   right_hand_position_along_body: 5 #4
+#   right_palm_position: 6
+#   right_elbow_orientation: 4
+#   left_arm_folded: 4
+#   left_forearm_orientation: 4
+#   left_elbow_orientation: 4
+#   left_hand_position_along_body: 5
+#   left_fingertips_orientation: 125 #14
+#   left_palm_position: 7
+#   left_fingers_joined: 2
+#   left_finger_closeness_to_face: 9
+#   hands_involved: 3
+#   joined_hand_orientation: 4
+#   relative_hand_height: 3
+#   hand_synchronization: 3
+
+output_dim_mapping:
+
+  right_arm_folded: 5 #3
+  right_forearm_orientation: 5
+  right_finger_closeness_to_face: 10
+  right_fingers_joined: 3
+  right_fingertips_orientation: 125 #10
+  right_hand_position_along_body: 6 #4
+  right_palm_position: 7
+  right_elbow_orientation: 5
+  left_arm_folded: 5
+  left_forearm_orientation: 5
+  left_elbow_orientation: 5
+  left_hand_position_along_body: 6
+  left_fingertips_orientation: 125 #14
+  left_palm_position: 7
+  left_fingers_joined: 3
+  left_finger_closeness_to_face: 10
+  hands_involved: 4
+  joined_hand_orientation: 4
+  relative_hand_height: 4
+  hand_synchronization: 4
+
+
+###############degree################
+
+input_dim_mapping:
+
+  right_arm_folded: 1 # 3 #4 
+  right_forearm_orientation: 1 #3
+  right_elbow_orientation: 1  #18
+  right_hand_position_along_body: 5 #12 # nw model
+  right_fingertips_orientation: 5
+  right_palm_position: 2 #7
+  right_fingers_joined: 4 #11
+  right_finger_closeness_to_face: 9 # 20
+  left_arm_folded: 1 #3 #38 #36
+  left_forearm_orientation: 1 # 3 #18
+  left_elbow_orientation: 1 #3 #18
+  left_hand_position_along_body: 5 #12 #11
+  left_fingertips_orientation: 5 #12 #16
+  left_palm_position: 2 #4 #6
+  left_fingers_joined: 4 #12 #16
+  left_finger_closeness_to_face: 9 # 20
+  hands_involved: 2 #52 #54
+  joined_hand_orientation: 6 #x 52
+  relative_hand_height: 3 #52
+  hand_synchronization: 5 #52 #54
+
+  
+# input_dim_mapping:
+
+#   # right_arm_folded: 3 #4
+#   # right_forearm_orientation: 3
+#   # right_elbow_orientation: 18
+#   # right_hand_position_along_body: 12 # nw model
+#   # right_fingertips_orientation: 6
+#   # right_palm_position: 7
+#   # right_fingers_joined: 11
+#   # right_finger_closeness_to_face:  20
+#   # left_arm_folded: 3 #38 #36
+#   # left_forearm_orientation: 3 #18
+#   # left_elbow_orientation: 3 #18
+#   # left_hand_position_along_body: 12 #11
+#   # left_fingertips_orientation: 12 #16
+#   # left_palm_position: 6
+#   # left_fingers_joined: 12 #16
+#   # left_fingers_closeness_to_face: 20
+#   # hands_involved: 52 #54
+#   # joined_hand_orientation: 52
+#   # relative_hand_height: 52
+#   # hand_synchronization: 52 #54
+
+  
+ 
+# input_dim_mapping:
+ 
+  # right_arm_folded: 3 #4
+  # right_forearm_orientation: 1 #2 #3
+  # right_elbow_orientation: 17  #18
+  # right_hand_position_along_body: 11 #12 # nw model
+  # right_fingertips_orientation: 5 #6
+  # right_palm_position: 6 #7
+  # right_fingers_joined:  10 #11
+  # right_finger_closeness_to_face: 19 #20
+  # left_arm_folded: 37 #38 #36
+  # left_forearm_orientation: 17 #18
+  # left_elbow_orientation: 17 #18
+  # left_hand_position_along_body: 11 #12
+  # left_fingertips_orientation: 15 #16
+  # left_palm_position: 5 #6
+  # left_fingers_joined: 15 #16
+  # left_fingers_closeness_to_face: 19 # 20
+  # hands_involved: 51 #52 #54
+  # joined_hand_orientation: 51 #52
+  # relative_hand_height: 51 #52
+  # hand_synchronization: 51 #52 #54
+
+########################128 layers for hands ###########################
+# hidden_dim_mapping:
+
+#   right_arm_folded: [128,256,512,256,128]  #64
+#   right_forearm_orientation: [64,128,256,512,256,128,64,128] #64
+#   right_elbow_orientation: [128,128,256,512,256,128,128] #64
+#   right_hand_position_along_body: [128,256,512,256,128] #64
+#   right_fingertips_orientation: [128,256,512,256,128] #64
+#   right_palm_position: [128,256,512,256,128] #64
+#   right_fingers_joined: [64,128,256,128,128] #64
+#   right_finger_closeness_to_face: [128,256,512,256,128]
+#   left_arm_folded: [64, 128, 256, 128, 128]
+#   left_forearm_orientation: [64,128,256,512,128]
+#   left_elbow_orientation: [64,128,64,128]
+#   left_hand_position_along_body: [64,128,256,128]
+#   left_fingertips_orientation: [64,128,256,128]
+#   left_palm_position: [64,128,256,256,128]
+#   left_fingers_joined: [64,128,256,128]
+#   left_fingers_closeness_to_face: [64,128,256,128]
+#   hands_involved: [64,128,256,128,128]
+#   joined_hand_orientation: [64,128,256,128,128]
+#   relative_hand_height: [64,128,256,128,128]
+#   hand_synchronization: [64,128,64,128]
+
+
+#with crop_reference_image and hands_v1  2368
+
+# hidden_dim_mapping:
+ 
+#   right_arm_folded: [64,128,256,512,256,128]  #64
+#   right_forearm_orientation: [64,128,64] #64
+#   right_elbow_orientation: [128,128,256,512,256,128,128] #64
+#   right_hand_position_along_body: [64,128,256,128] #64
+#   right_fingertips_orientation: [128,256,512,256,128] #64
+#   right_palm_position: [128,256,512,256,128] #64
+#   right_fingers_joined: [512,512,512,512,512] #64
+#   right_finger_closeness_to_face: [128,256,128]
+#   left_arm_folded: [64,128,256,512,256,128]
+#   left_forearm_orientation: [64,128,64]
+#   left_elbow_orientation: [64,128,64]
+#   left_hand_position_along_body: [256,512,256,128,64]
+#   left_fingertips_orientation: [128,256,128]
+#   left_palm_position: [64,128,64]
+#   left_fingers_joined: [128,256,512,256,128]
+#   left_finger_closeness_to_face: [128,256,256,128]
+#   hands_involved: [64,128,64]
+#   joined_hand_orientation: [64,128,64]
+#   relative_hand_height: [64,128,64]
+#   hand_synchronization: [64,128,64]
+
+
+hidden_dim_mapping:
+ 
+  right_arm_folded: [8]  #64
+  right_forearm_orientation: [8,16,16,8] #64
+  right_elbow_orientation: [128,128,256,512,256,128,128] #64
+  right_hand_position_along_body: [8,16] #64
+  right_fingertips_orientation: [128,256,512,256,128] #64
+  right_palm_position: [8,16,32] #64
+  right_fingers_joined: [8,16,32] #64
+  right_finger_closeness_to_face: [8,16,32]
+  left_arm_folded: [8]
+  left_forearm_orientation: [8,16]
+  left_elbow_orientation: [8,16]
+  left_hand_position_along_body: [8,16]
+  left_fingertips_orientation: [128,256,128]
+  left_palm_position:  [64,128,256,128,64]
+  left_fingers_joined: [8,16,32]
+  left_finger_closeness_to_face: [8,16,32,64]
+  hands_involved: [8]
+  joined_hand_orientation: [8]
+  relative_hand_height: [8,16]
+  hand_synchronization: [8]
+
+# withot augmentation using hands 2176
+# hidden_dim_mapping:
+ 
+#   right_arm_folded: [64,128,256,512,256,128]  #64
+#   right_forearm_orientation: [64,128,64] #64
+#   right_elbow_orientation: [128,128,256,512,256,128,128] #64
+#   right_hand_position_along_body: [64,128,256,128] #64
+#   right_fingertips_orientation: [128,256,512,256,128] #64
+#   right_palm_position: [128,256,512,256,128] #64
+#   right_fingers_joined: [512,512,512,512,512] #64
+#   right_finger_closeness_to_face: [128,256,512,256,128]
+#   left_arm_folded: [64,128,64]
+#   left_forearm_orientation: [64,128,64]
+#   left_elbow_orientation: [64,128,64]
+#   left_hand_position_along_body: [256,512,256,128,64]
+#   left_fingertips_orientation: [128,256,128]
+#   left_palm_position: [64,128,64]
+#   left_fingers_joined: [64,128,64]
+#   left_fingers_closeness_to_face: [64,128,64]
+#   hands_involved: [64,128,64]
+#   joined_hand_orientation: [64,128,64]
+#   relative_hand_height: [64,128,64]
+#   hand_synchronization: [64,128,64]
+
+# hidden_dim_mapping:
+
+#   right_arm_folded: [64,128,256,512,256,128]  #64
+#   right_forearm_orientation: [64,128,256,512,256,128,64] #64
+#   right_elbow_orientation: [64,128,256,512,256,128] #64
+#   right_hand_position_along_body: [128,256,512,256,128] #64
+#   right_fingertips_orientation: [128,256,512,256,128] #64
+#   right_palm_position: [128,256,512,256,128] #[128,256,512,256,128,64] #64
+#   right_fingers_joined: [512,512,512,512,512] #64
+#   right_finger_closeness_to_face: [128,256,512,256,256]
+#   left_arm_folded: [64,128,64]
+#   left_forearm_orientation: [64,128,64]
+#   left_elbow_orientation: [64,128,64]
+#   left_hand_position_along_body: [64,128,64]
+#   left_fingertips_orientation: [64,128,256,128,64]
+#   left_palm_position: [64,128,256,128,64]
+#   left_fingers_joined: [64,128,256,128,64]
+#   left_fingers_closeness_to_face: [64,128,64]
+#   hands_involved: [64,128,64]
+#   joined_hand_orientation: [64,128,64]
+#   relative_hand_height: [64,128,64]
+#   hand_synchronization: [64,128,64]
+ 
+ 
+
+# hidden_dim_mapping:   # with holistic and hands
+
+#   right_arm_folded: [128,256,512,256,128]  #64
+#   right_forearm_orientation: [64,128,256,512,256,128,64] #64
+#   right_elbow_orientation: [128,128,256,512,256,128,128] #64
+#   right_hand_position_along_body: [128,256,512,256,128] #64
+#   right_fingertips_orientation: [128,256,512,256,128] #64
+#   right_palm_position: [128,256,512,256,128] #[128,256,512,256,128,64] #64
+#   right_fingers_joined: [512,512,512,512,512] #64
+#   right_finger_closeness_to_face: [256,256,512,256,256]
+#   left_arm_folded: [64,128,64]
+#   left_forearm_orientation: [64,128,64]
+#   left_elbow_orientation: [64,128,64]
+#   left_hand_position_along_body: [64,128,64]
+#   left_fingertips_orientation: [128,254,124]
+#   left_palm_position: [64,128,64]
+#   left_fingers_joined: [64,128,64]
+#   left_fingers_closeness_to_face: [64,128,64]
+#   hands_involved: [64,128,64]
+#   joined_hand_orientation: [64,128,64]
+#   relative_hand_height: [64,128,64]
+#   hand_synchronization: [64,128,64]
+
+ 
+ 
+# hidden_dim_mapping:  
+ 
+#   right_arm_folded: [128,256,512,256,256]  #64
+#   right_forearm_orientation: [64,128,256,512,256,128,64,128] #64
+#   right_elbow_orientation: [128,128,256,512,256,128,128] #64
+#   right_hand_position_along_body: [128,256,512,256,128] #64
+#   right_fingertips_orientation: [128,256,512,256,128] #64
+#   right_palm_position: [128,256,512,256,128] #64
+#   right_fingers_joined: [64,128,256,128,128] #64
+#   right_finger_closeness_to_face: [256,256,512,256,256,128]
+#   left_arm_folded: [64, 128, 256, 128, 128]
+#   left_forearm_orientation: [64,128,256,512,128]
+#   left_elbow_orientation: [64,128,64,256]
+#   left_hand_position_along_body: [64,128,128,256] # [64,128,256,256]
+#   left_fingertips_orientation: [64,128,256,256]
+#   left_palm_position: [64,128,512,256,128,256]  #[64,128,256,256,128]
+#   left_fingers_joined: [64,128,256,256]
+#   left_fingers_closeness_to_face: [64,128,256,256]
+#   hands_involved: [64,128,256,128,256]
+#   joined_hand_orientation: [64,128,256,128,256]
+#   relative_hand_height: [64,128,256,128,256]
+#   hand_synchronization: [64,128,64,256]
+ 
+
+# hidden_dim_mapping:
+ 
+#   right_arm_folded: [128,256,512,256,512]  #64
+#   right_forearm_orientation: [64,128,256,512,256,128,64,512] #64
+#   right_elbow_orientation: [128,128,256,512,256,128,512] #64
+#   right_hand_position_along_body: [128,256,512,256,512] #64
+#   right_fingertips_orientation: [128,256,512,256,512] #64
+#   right_palm_position: [128,256,512,256,512] #64
+#   right_fingers_joined: [64,128,256,128,512] #64
+#   right_finger_closeness_to_face: [128,256,128,256,512]
+#   left_arm_folded: [64, 128, 256, 128, 512]
+#   left_forearm_orientation: [64,128,256,512,512]
+#   left_elbow_orientation: [64,128,64,512]
+#   left_hand_position_along_body: [64,128,128,512] # [64,128,256,256]
+#   left_fingertips_orientation: [64,128,256,512]
+#   left_palm_position: [64,128,256,512,128,512]  #[64,128,256,256,128]
+#   left_fingers_joined: [64,128,256,512]
+#   left_fingers_closeness_to_face: [64,128,256,512]
+#   hands_involved: [64,128,256,128,512]
+#   joined_hand_orientation: [64,128,256,128,512]
+#   relative_hand_height: [64,128,256,128,512]
+#   hand_synchronization: [64,128,64,512]
+
+
+decoder:
+  right_elbow_orientation:
+    0: "horizontal"
+    1: "vertical"
+    2: "lowerdiagonal"
+    3: "upperdiagonal"
+
+
+  right_forearm_orientation:
+    0: "horizontal"
+    1: "vertical"
+    2: "lowerdiagonal"
+    3: "upperdiagonal"
+
+  right_arm_folded:
+    0: 'partiallyfolded'
+    1: 'folded'
+    2: 'rest'
+    3: 'stretched'
+
+  right_fingers_joined:
+    0: 'joined'
+    1: 'notjoined'
+    2: 'none'
+
+  right_palm_position:
+    0: "towards_body"
+    1: "upwards"
+    2: "away_from_body"
+    3: "downwards"
+    4: "towards_left"
+    5: "towards_right"
+    # 6: "each_other"
+    6: "none"
+
+  right_hand_position_along_body:
+    0: 'chest'
+    1: 'face'
+    4: 'neck'
+    2: 'abdomen'
+    3: 'belowabdomen'
+    4: 'none'
+
+  right_fingertips_orientation:
+    0: "index_middle_ring_pinky_open_thumb_partially_open"
+    1: "thumb_index_middle_ring_pinky_closed"
+    2: "thumb_index_open_middle_ring_pinky_partially_open"
+    3: "thumb_index_middle_ring_pinky_open"
+    4: "index_middle_ring_open_pinky_partially_open_thumb_closed"
+    5: "middle_ring_pinky_open_index_partially_open_thumb_closed"
+    6: "thumb_index_pinky_open_middle_ring_partially_open"
+    7: "index_middle_pinky_open_thumb_ring_partially_open"
+    8: "index_open_middle_ring_pinky_partially_open_thumb_closed"
+    9: "thumb_index_middle_ring_open_pinky_partially_open"
+    10: "thumb_open_index_partially_open_middle_ring_pinky_closed"
+    11: "thumb_open_index_middle_ring_pinky_partially_open"
+    12: "index_middle_ring_pinky_partially_open_thumb_closed"
+    13: "index_middle_open_ring_pinky_partially_open_thumb_closed"
+    14: "thumb_index_middle_pinky_open_ring_partially_open"
+    15: "index_middle_ring_pinky_open_thumb_closed"
+    16: "middle_ring_pinky_open_thumb_index_partially_open"
+    17: "pinky_open_index_middle_ring_partially_open_thumb_closed"
+    18: "thumb_index_middle_ring_pinky_partially_open"
+    19: "thumb_index_middle_open_ring_pinky_partially_open"
+    20: "index_pinky_open_thumb_middle_ring_partially_open"
+    21: "thumb_open_index_middle_ring_pinky_closed"
+    22: "ring_open_index_middle_pinky_partially_open_thumb_closed"
+    23: "index_middle_open_thumb_ring_pinky_partially_open"
+    24: "index_pinky_open_middle_ring_partially_open_thumb_closed"
+    25: "index_ring_pinky_open_thumb_middle_partially_open"
+    26: "index_ring_open_middle_pinky_partially_open_thumb_closed"
+    27: "middle_open_index_ring_pinky_partially_open_thumb_closed"
+    28: "thumb_index_ring_open_middle_pinky_partially_open"
+    29: "thumb_partially_open_index_middle_ring_pinky_closed"
+    30: "thumb_ring_pinky_open_index_middle_partially_open"
+    31: "thumb_open_index_middle_partially_open_ring_pinky_closed"
+    32: "thumb_middle_ring_open_index_partially_open_pinky_closed"
+    33: "thumb_middle_ring_pinky_open_index_partially_open"
+    34: "thumb_pinky_open_index_middle_ring_partially_open"
+    35: "thumb_index_open_middle_ring_pinky_closed"
+    36: "pinky_open_thumb_index_middle_ring_partially_open"
+    37: "index_open_thumb_middle_ring_pinky_partially_open"
+    38: "index_middle_partially_open_thumb_ring_pinky_closed"
+    39: "index_open_middle_pinky_partially_open_thumb_ring_closed"
+    40: "ring_pinky_open_thumb_index_middle_partially_open"
+    41: "thumb_index_middle_open_ring_partially_open_pinky_closed"
+    42: "index_open_thumb_middle_partially_open_ring_pinky_closed"
+    43: "index_middle_ring_partially_open_thumb_pinky_closed"
+    44: "thumb_index_partially_open_middle_ring_pinky_closed"
+    45: "index_partially_open_thumb_middle_ring_pinky_closed"
+    46: "thumb_open_pinky_partially_open_index_middle_ring_closed"
+    47: "middle_pinky_open_index_ring_partially_open_thumb_closed"
+    48: "pinky_partially_open_thumb_index_middle_ring_closed"
+    49: "thumb_index_middle_partially_open_ring_pinky_closed"
+    50: "thumb_index_middle_open_ring_pinky_closed"
+    51: "thumb_ring_pinky_partially_open_index_middle_closed"
+    52: "thumb_open_index_middle_pinky_partially_open_ring_closed"
+    53: "ring_pinky_open_index_middle_partially_open_thumb_closed"
+    54: "middle_ring_open_thumb_index_pinky_partially_open"
+    55: "thumb_index_open_middle_partially_open_ring_pinky_closed"
+    56: "index_open_middle_partially_open_thumb_ring_pinky_closed"
+    57: "ring_pinky_partially_open_thumb_index_middle_closed"
+    58: "index_open_thumb_partially_open_middle_ring_pinky_closed"
+    59: "index_middle_pinky_partially_open_thumb_ring_closed"
+    60: "index_middle_ring_open_thumb_pinky_partially_open"
+    61: "middle_open_thumb_index_ring_pinky_partially_open"
+    62: "index_middle_open_ring_partially_open_thumb_pinky_closed"
+    63: "middle_ring_pinky_partially_open_thumb_index_closed"
+    64: "index_middle_open_thumb_ring_pinky_closed"
+    65: "index_middle_pinky_open_ring_partially_open_thumb_closed"
+    66: "thumb_open_ring_pinky_partially_open_index_middle_closed"
+    67: "ring_open_thumb_pinky_partially_open_index_middle_closed"
+    68: "thumb_index_open_middle_pinky_partially_open_ring_closed"
+    69: "middle_open_index_partially_open_thumb_ring_pinky_closed"
+    70: "index_pinky_open_thumb_middle_ring_closed"
+    71: "thumb_index_ring_pinky_open_middle_partially_open"
+    72: "index_open_thumb_middle_ring_pinky_closed"
+    73: "thumb_ring_open_index_middle_partially_open_pinky_closed"
+    74: "thumb_middle_ring_pinky_open_index_closed"
+    75: "index_ring_pinky_open_middle_partially_open_thumb_closed"
+    76: "thumb_index_ring_open_pinky_partially_open_middle_closed"
+    77: "middle_ring_open_index_pinky_partially_open_thumb_closed"
+    78: "index_pinky_partially_open_thumb_middle_ring_closed"
+    79: "index_pinky_open_middle_partially_open_thumb_ring_closed"
+    80: "index_open_ring_pinky_partially_open_thumb_middle_closed"
+    81: "thumb_middle_pinky_open_index_ring_partially_open"
+    82: "ring_open_thumb_index_middle_pinky_partially_open"
+    83: "thumb_pinky_open_index_middle_partially_open_ring_closed"
+    84: "thumb_index_middle_pinky_partially_open_ring_closed"
+    85: "index_ring_pinky_partially_open_thumb_middle_closed"
+    86: "thumb_open_index_pinky_partially_open_middle_ring_closed"
+    87: "middle_ring_pinky_open_thumb_index_closed"
+    88: "thumb_middle_ring_pinky_partially_open_index_closed"
+    89: "thumb_index_open_pinky_partially_open_middle_ring_closed"
+    90: "index_open_middle_ring_partially_open_thumb_pinky_closed"
+    91: "pinky_open_index_partially_open_thumb_middle_ring_closed"
+    92: "middle_open_thumb_index_partially_open_ring_pinky_closed"
+    93: "index_open_pinky_partially_open_thumb_middle_ring_closed"
+    94: "thumb_ring_open_middle_pinky_partially_open_index_closed"
+    95: "thumb_index_pinky_open_middle_ring_closed"
+    96: "thumb_index_open_middle_ring_partially_open_pinky_closed"
+    97: "index_middle_open_pinky_partially_open_thumb_ring_closed"
+    98: "pinky_open_thumb_partially_open_index_middle_ring_closed"
+    99: "pinky_open_thumb_index_middle_ring_closed"
+    100: "pinky_open_index_middle_partially_open_thumb_ring_closed"
+    101: "ring_open_middle_pinky_partially_open_thumb_index_closed"
+    102: "pinky_open_ring_partially_open_thumb_index_middle_closed"
+    103: "ring_open_index_pinky_partially_open_thumb_middle_closed"
+    104: "index_middle_ring_open_thumb_partially_open_pinky_closed"
+    105: "thumb_index_pinky_partially_open_middle_ring_closed"
+    106: "index_open_thumb_middle_ring_partially_open_pinky_closed"
+    107: "ring_pinky_open_middle_partially_open_thumb_index_closed"
+    108: "thumb_pinky_partially_open_index_middle_ring_closed"
+    109: "thumb_middle_open_index_ring_partially_open_pinky_closed"
+    110: "thumb_pinky_open_index_middle_ring_closed"
+    111: "thumb_open_index_middle_ring_partially_open_pinky_closed"
+    112: "thumb_pinky_open_ring_partially_open_index_middle_closed"
+    113: "thumb_middle_ring_open_pinky_partially_open_index_closed"
+    114: "thumb_index_middle_open_pinky_partially_open_ring_closed"
+    115: "thumb_open_middle_ring_partially_open_index_pinky_closed"
+    116: "thumb_open_middle_partially_open_index_ring_pinky_closed"
+    117: "thumb_pinky_open_index_ring_partially_open_middle_closed"
+    118: "thumb_ring_pinky_open_index_middle_closed"
+    119: "thumb_index_middle_ring_open_pinky_closed"
+    120: "index_middle_open_thumb_ring_partially_open_pinky_closed"
+    121: "index_middle_open_thumb_partially_open_ring_pinky_closed"
+    122: "thumb_pinky_open_middle_ring_partially_open_index_closed"
+    123: "thumb_pinky_open_index_partially_open_middle_ring_closed"
+    124: "none"
+
+    
+  right_finger_closeness_to_face:
+    0: "eyes"
+    1: "ears"
+    2: "nose"
+    3: "lips"
+    4: "chin"
+    5: "cheeks"
+    6: "none"
+    7: "hair"
+    8: "forehead"
+    9: "none"
+
+  left_arm_folded:
+    0: 'partiallyfolded'
+    1: 'folded'
+    2: 'rest'
+    3: 'stretched'
+    
+
+  left_forearm_orientation:
+    0: "horizontal"
+    1: "vertical"
+    2: "lowerdiagonal"
+    3: "upperdiagonal"
+    
+
+  left_elbow_orientation:
+    0: "horizontal"
+    1: "vertical"
+    2: "lowerdiagonal"
+    3: "upperdiagonal"
+    
+
+  left_hand_position_along_body:
+    0: 'chest'
+    1: 'face'
+    2: 'abdomen'
+    3: 'belowabdomen'
+    4: 'neck'
+    5: 'none'
+
+  left_fingertips_orientation:
+    0: "thumb_index_middle_ring_pinky_open"
+    1: "thumb_open_index_middle_ring_pinky_partially_open"
+    2: "index_middle_ring_pinky_open_thumb_closed"
+    3: "thumb_index_middle_ring_pinky_closed"
+    4: "index_middle_ring_open_pinky_partially_open_thumb_closed"
+    5: "index_middle_ring_pinky_open_thumb_partially_open"
+    6: "thumb_index_middle_open_ring_pinky_partially_open"
+    7: "thumb_middle_open_index_ring_pinky_partially_open"
+    8: "index_middle_ring_pinky_partially_open_thumb_closed"
+    9: "index_open_thumb_middle_ring_pinky_partially_open"
+    10: "thumb_index_middle_ring_open_pinky_partially_open"
+    11: "thumb_index_middle_ring_pinky_partially_open"
+    12: "middle_ring_pinky_open_thumb_index_partially_open"
+    13: "thumb_pinky_open_index_middle_ring_partially_open"
+    14: "thumb_ring_pinky_open_middle_partially_open_index_closed"
+    15: "index_pinky_partially_open_thumb_middle_ring_closed"
+    16: "thumb_index_ring_pinky_open_middle_partially_open"
+    17: "middle_ring_pinky_partially_open_thumb_index_closed"
+    18: "thumb_index_middle_pinky_open_ring_partially_open"
+    19: "middle_pinky_open_index_ring_partially_open_thumb_closed"
+    20: "index_middle_open_ring_pinky_partially_open_thumb_closed"
+    21: "thumb_index_pinky_open_middle_ring_partially_open"
+    22: "pinky_open_index_middle_ring_partially_open_thumb_closed"
+    23: "middle_ring_pinky_open_index_partially_open_thumb_closed"
+    24: "ring_pinky_open_middle_partially_open_thumb_index_closed"
+    25: "middle_ring_open_index_pinky_partially_open_thumb_closed"
+    26: "index_middle_pinky_open_ring_partially_open_thumb_closed"
+    27: "index_ring_pinky_open_middle_partially_open_thumb_closed"
+    28: "middle_ring_open_pinky_partially_open_thumb_index_closed"
+    29: "index_partially_open_thumb_middle_ring_pinky_closed"
+    30: "middle_ring_partially_open_thumb_index_pinky_closed"
+    31: "ring_pinky_open_index_middle_partially_open_thumb_closed"
+    32: "index_open_middle_ring_pinky_partially_open_thumb_closed"
+    33: "thumb_index_open_middle_ring_pinky_partially_open"
+    34: "thumb_ring_open_index_middle_pinky_partially_open"
+    35: "middle_open_index_ring_pinky_partially_open_thumb_closed"
+    36: "thumb_index_middle_open_pinky_partially_open_ring_closed"
+    37: "index_pinky_open_middle_ring_partially_open_thumb_closed"
+    38: "middle_open_index_pinky_partially_open_thumb_ring_closed"
+    39: "middle_open_index_partially_open_thumb_ring_pinky_closed"
+    40: "index_middle_open_thumb_ring_pinky_closed"
+    41: "index_middle_open_ring_partially_open_thumb_pinky_closed"
+    42: "middle_open_index_ring_partially_open_thumb_pinky_closed"
+    43: "index_middle_open_thumb_partially_open_ring_pinky_closed"
+    44: "thumb_partially_open_index_middle_ring_pinky_closed"
+    45: "thumb_open_index_middle_ring_pinky_closed"
+    46: "ring_pinky_open_thumb_index_middle_closed"
+    47: "thumb_open_index_partially_open_middle_ring_pinky_closed"
+    48: "index_open_thumb_pinky_partially_open_middle_ring_closed"
+    49: "thumb_open_pinky_partially_open_index_middle_ring_closed"
+    50: "thumb_open_index_middle_partially_open_ring_pinky_closed"
+    51: "thumb_ring_pinky_open_index_middle_partially_open"
+    52: "thumb_middle_ring_pinky_open_index_partially_open"
+    53: "thumb_pinky_open_index_middle_ring_closed"
+    54: "index_middle_pinky_partially_open_thumb_ring_closed"
+    55: "pinky_partially_open_thumb_index_middle_ring_closed"
+    56: "middle_ring_open_thumb_index_pinky_partially_open"
+    57: "index_ring_pinky_open_thumb_middle_partially_open"
+    58: "ring_open_thumb_index_middle_pinky_partially_open"
+    59: "thumb_open_index_middle_ring_partially_open_pinky_closed"
+    60: "thumb_index_middle_partially_open_ring_pinky_closed"
+    61: "middle_open_thumb_index_partially_open_ring_pinky_closed"
+    62: "ring_pinky_open_thumb_index_middle_partially_open"
+    63: "thumb_middle_ring_open_index_partially_open_pinky_closed"
+    64: "middle_ring_open_thumb_index_partially_open_pinky_closed"
+    65: "middle_open_thumb_index_ring_partially_open_pinky_closed"
+    66: "thumb_index_middle_ring_partially_open_pinky_closed"
+    67: "pinky_open_thumb_index_middle_ring_partially_open"
+    68: "thumb_open_index_middle_pinky_partially_open_ring_closed"
+    69: "index_ring_pinky_partially_open_thumb_middle_closed"
+    70: "index_open_thumb_middle_ring_pinky_closed"
+    71: "index_middle_partially_open_thumb_ring_pinky_closed"
+    72: "pinky_open_ring_partially_open_thumb_index_middle_closed"
+    73: "ring_pinky_partially_open_thumb_index_middle_closed"
+    74: "index_middle_open_pinky_partially_open_thumb_ring_closed"
+    75: "thumb_index_partially_open_middle_ring_pinky_closed"
+    76: "thumb_index_open_middle_ring_pinky_closed"
+    77: "thumb_index_open_middle_partially_open_ring_pinky_closed"
+    78: "index_open_middle_partially_open_thumb_ring_pinky_closed"
+    79: "thumb_open_index_pinky_partially_open_middle_ring_closed"
+    80: "index_open_ring_pinky_partially_open_thumb_middle_closed"
+    81: "index_open_thumb_middle_pinky_partially_open_ring_closed"
+    82: "index_open_thumb_middle_partially_open_ring_pinky_closed"
+    83: "thumb_index_open_middle_pinky_partially_open_ring_closed"
+    84: "index_open_middle_ring_partially_open_thumb_pinky_closed"
+    85: "index_open_middle_pinky_partially_open_thumb_ring_closed"
+    86: "index_middle_ring_open_thumb_pinky_closed"
+    87: "thumb_open_ring_pinky_partially_open_index_middle_closed"
+    88: "middle_partially_open_thumb_index_ring_pinky_closed"
+    89: "index_open_thumb_partially_open_middle_ring_pinky_closed"
+    90: "index_open_pinky_partially_open_thumb_middle_ring_closed"
+    91: "index_open_thumb_middle_ring_partially_open_pinky_closed"
+    92: "thumb_index_open_middle_ring_partially_open_pinky_closed"
+    93: "thumb_ring_open_index_middle_partially_open_pinky_closed"
+    94: "index_middle_open_thumb_ring_pinky_partially_open"
+    95: "ring_pinky_open_thumb_partially_open_index_middle_closed"
+    96: "thumb_middle_ring_pinky_open_index_closed"
+    97: "thumb_ring_open_middle_pinky_partially_open_index_closed"
+    98: "thumb_pinky_partially_open_index_middle_ring_closed"
+    99: "thumb_pinky_open_middle_ring_partially_open_index_closed"
+    100: "thumb_pinky_open_ring_partially_open_index_middle_closed"
+    101: "thumb_index_ring_open_middle_pinky_partially_open"
+    102: "index_middle_ring_open_thumb_pinky_partially_open"
+    103: "thumb_index_middle_ring_open_pinky_closed"
+    104: "thumb_index_middle_open_ring_partially_open_pinky_closed"
+    105: "thumb_index_pinky_partially_open_middle_ring_closed"
+    106: "thumb_index_open_pinky_partially_open_middle_ring_closed"
+    107: "thumb_index_middle_open_ring_pinky_closed"
+    108: "thumb_middle_ring_open_index_pinky_partially_open"
+    109: "none"
+
+
+    # 0: 'open'
+    # 1: 'closed'
+    # 2: 'thumb_alone_open'
+    # 3: 'index_finger_open'
+    # 4: 'partially_open'
+    # 5: 'index_and_thumb_alone_open'
+    # 6: 'middle_and_index_open'
+    # 7: 'grip'
+    # 8: 'index_thumb_middle_cup_c'
+    # 9: 'index_thumb_middle_alone_open'
+    # 10: 'curved_closed'
+    # 11: 'fully_open'
+    # 12: 'index_and_thumb_C_open'
+    # 13: 'index_and_thumb_L_open'
+
+  left_fingers_joined:
+    0: 'joined'
+    1: 'notjoined'
+    2: 'none'
+
+  left_palm_position:
+    0: "towards_body"
+    1: "upwards"
+    2: "away_from_body"
+    3: "downwards"
+    4: "towards_left"
+    5: "towards_right"
+    6: "each_other"
+    7: "none"
+
+  left_finger_closeness_to_face:
+    0: "eyes"
+    1: "ears"
+    2: "chin"
+    3: "cheeks"
+    4: "none"
+    5: "hair"
+    6: "forehead"
+    7 : "lips"
+    8 : "nose"
+    9: "none"
+
+  hands_involved:
+    0: "one"
+    1: "two"
+    2: "none"
+
+
+  joined_hand_orientation:
+    0: "joined"
+    1: "notjoined"
+    2: "overlap"
+    3: "crossoverlap"
+    4: "none"
+
+  relative_hand_height:
+    0: "righthandabove"
+    1: "righthandbelow"
+    2: "none"
+    3: "rest"
+
+  hand_synchronization:
+    0: "synchronous"
+    1: "asynchronous"
+    2: "rest"
+    3: "none"
+
+encoder:
+  right_elbow_orientation:
+    "horizontal": 0
+    "vertical": 1
+    "lowerdiagonal": 2
+    "upperdiagonal": 3
+    "none" : 4
+
+  right_forearm_orientation:
+    "horizontal": 0
+    "vertical": 1
+    "lowerdiagonal": 2
+    "upperdiagonal": 3
+    "none" : 4
+
+  right_arm_folded:
+    
+    'partially_folded': 0
+    'folded': 1
+    'rest': 2
+    'stretched': 3
+    "none" : 4
+
+  right_fingers_joined:
+    'joined': 0
+    'notjoined': 1
+    "none" : 2
+
+  right_palm_position:
+    "towards_body": 0
+    "upwards": 1
+    "away_from_body": 2
+    "downwards": 3
+    "towards_left": 4
+    "towards_right": 5
+    # "each_other": 6
+    "none" : 6
+
+  right_hand_position_along_body:
+    'chest': 0
+    'face': 1
+    'neck': 4
+    'abdomen': 2
+    'belowabdomen': 3
+    "none" : 5
+
+  right_fingertips_orientation:
+    "index_middle_ring_pinky_open_thumb_partially_open": 0
+    "thumb_index_middle_ring_pinky_closed": 1
+    "thumb_index_open_middle_ring_pinky_partially_open": 2
+    "thumb_index_middle_ring_pinky_open": 3
+    "index_middle_ring_open_pinky_partially_open_thumb_closed": 4
+    "middle_ring_pinky_open_index_partially_open_thumb_closed": 5
+    "thumb_index_pinky_open_middle_ring_partially_open": 6
+    "index_middle_pinky_open_thumb_ring_partially_open": 7
+    "index_open_middle_ring_pinky_partially_open_thumb_closed": 8
+    "thumb_index_middle_ring_open_pinky_partially_open": 9
+    "thumb_open_index_partially_open_middle_ring_pinky_closed": 10
+    "thumb_open_index_middle_ring_pinky_partially_open": 11
+    "index_middle_ring_pinky_partially_open_thumb_closed": 12
+    "index_middle_open_ring_pinky_partially_open_thumb_closed": 13
+    "thumb_index_middle_pinky_open_ring_partially_open": 14
+    "index_middle_ring_pinky_open_thumb_closed": 15
+    "middle_ring_pinky_open_thumb_index_partially_open": 16
+    "pinky_open_index_middle_ring_partially_open_thumb_closed": 17
+    "thumb_index_middle_ring_pinky_partially_open": 18
+    "thumb_index_middle_open_ring_pinky_partially_open": 19
+    "index_pinky_open_thumb_middle_ring_partially_open": 20
+    "thumb_open_index_middle_ring_pinky_closed": 21
+    "ring_open_index_middle_pinky_partially_open_thumb_closed": 22
+    "index_middle_open_thumb_ring_pinky_partially_open": 23
+    "index_pinky_open_middle_ring_partially_open_thumb_closed": 24
+    "index_ring_pinky_open_thumb_middle_partially_open": 25
+    "index_ring_open_middle_pinky_partially_open_thumb_closed": 26
+    "middle_open_index_ring_pinky_partially_open_thumb_closed": 27
+    "thumb_index_ring_open_middle_pinky_partially_open": 28
+    "thumb_partially_open_index_middle_ring_pinky_closed": 29
+    "thumb_ring_pinky_open_index_middle_partially_open": 30
+    "thumb_open_index_middle_partially_open_ring_pinky_closed": 31
+    "thumb_middle_ring_open_index_partially_open_pinky_closed": 32
+    "thumb_middle_ring_pinky_open_index_partially_open": 33
+    "thumb_pinky_open_index_middle_ring_partially_open": 34
+    "thumb_index_open_middle_ring_pinky_closed": 35
+    "pinky_open_thumb_index_middle_ring_partially_open": 36
+    "index_open_thumb_middle_ring_pinky_partially_open": 37
+    "index_middle_partially_open_thumb_ring_pinky_closed": 38
+    "index_open_middle_pinky_partially_open_thumb_ring_closed": 39
+    "ring_pinky_open_thumb_index_middle_partially_open": 40
+    "thumb_index_middle_open_ring_partially_open_pinky_closed": 41
+    "index_open_thumb_middle_partially_open_ring_pinky_closed": 42
+    "index_middle_ring_partially_open_thumb_pinky_closed": 43
+    "thumb_index_partially_open_middle_ring_pinky_closed": 44
+    "index_partially_open_thumb_middle_ring_pinky_closed": 45
+    "thumb_open_pinky_partially_open_index_middle_ring_closed": 46
+    "middle_pinky_open_index_ring_partially_open_thumb_closed": 47
+    "pinky_partially_open_thumb_index_middle_ring_closed": 48
+    "thumb_index_middle_partially_open_ring_pinky_closed": 49
+    "thumb_index_middle_open_ring_pinky_closed": 50
+    "thumb_ring_pinky_partially_open_index_middle_closed": 51
+    "thumb_open_index_middle_pinky_partially_open_ring_closed": 52
+    "ring_pinky_open_index_middle_partially_open_thumb_closed": 53
+    "middle_ring_open_thumb_index_pinky_partially_open": 54
+    "thumb_index_open_middle_partially_open_ring_pinky_closed": 55
+    "index_open_middle_partially_open_thumb_ring_pinky_closed": 56
+    "ring_pinky_partially_open_thumb_index_middle_closed": 57
+    "index_open_thumb_partially_open_middle_ring_pinky_closed": 58
+    "index_middle_pinky_partially_open_thumb_ring_closed": 59
+    "index_middle_ring_open_thumb_pinky_partially_open": 60
+    "middle_open_thumb_index_ring_pinky_partially_open": 61
+    "index_middle_open_ring_partially_open_thumb_pinky_closed": 62
+    "middle_ring_pinky_partially_open_thumb_index_closed": 63
+    "index_middle_open_thumb_ring_pinky_closed": 64
+    "index_middle_pinky_open_ring_partially_open_thumb_closed": 65
+    "thumb_open_ring_pinky_partially_open_index_middle_closed": 66
+    "ring_open_thumb_pinky_partially_open_index_middle_closed": 67
+    "thumb_index_open_middle_pinky_partially_open_ring_closed": 68
+    "middle_open_index_partially_open_thumb_ring_pinky_closed": 69
+    "index_pinky_open_thumb_middle_ring_closed": 70
+    "thumb_index_ring_pinky_open_middle_partially_open": 71
+    "index_open_thumb_middle_ring_pinky_closed": 72
+    "thumb_ring_open_index_middle_partially_open_pinky_closed": 73
+    "thumb_middle_ring_pinky_open_index_closed": 74
+    "index_ring_pinky_open_middle_partially_open_thumb_closed": 75
+    "thumb_index_ring_open_pinky_partially_open_middle_closed": 76
+    "middle_ring_open_index_pinky_partially_open_thumb_closed": 77
+    "index_pinky_partially_open_thumb_middle_ring_closed": 78
+    "index_pinky_open_middle_partially_open_thumb_ring_closed": 79
+    "index_open_ring_pinky_partially_open_thumb_middle_closed": 80
+    "thumb_middle_pinky_open_index_ring_partially_open": 81
+    "ring_open_thumb_index_middle_pinky_partially_open": 82
+    "thumb_pinky_open_index_middle_partially_open_ring_closed": 83
+    "thumb_index_middle_pinky_partially_open_ring_closed": 84
+    "index_ring_pinky_partially_open_thumb_middle_closed": 85
+    "thumb_open_index_pinky_partially_open_middle_ring_closed": 86
+    "middle_ring_pinky_open_thumb_index_closed": 87
+    "thumb_middle_ring_pinky_partially_open_index_closed": 88
+    "thumb_index_open_pinky_partially_open_middle_ring_closed": 89
+    "index_open_middle_ring_partially_open_thumb_pinky_closed": 90
+    "pinky_open_index_partially_open_thumb_middle_ring_closed": 91
+    "middle_open_thumb_index_partially_open_ring_pinky_closed": 92
+    "index_open_pinky_partially_open_thumb_middle_ring_closed": 93
+    "thumb_ring_open_middle_pinky_partially_open_index_closed": 94
+    "thumb_index_pinky_open_middle_ring_closed": 95
+    "thumb_index_open_middle_ring_partially_open_pinky_closed": 96
+    "index_middle_open_pinky_partially_open_thumb_ring_closed": 97
+    "pinky_open_thumb_partially_open_index_middle_ring_closed": 98
+    "pinky_open_thumb_index_middle_ring_closed": 99
+    "pinky_open_index_middle_partially_open_thumb_ring_closed": 100
+    "ring_open_middle_pinky_partially_open_thumb_index_closed": 101
+    "pinky_open_ring_partially_open_thumb_index_middle_closed": 102
+    "ring_open_index_pinky_partially_open_thumb_middle_closed": 103
+    "index_middle_ring_open_thumb_partially_open_pinky_closed": 104
+    "thumb_index_pinky_partially_open_middle_ring_closed": 105
+    "index_open_thumb_middle_ring_partially_open_pinky_closed": 106
+    "ring_pinky_open_middle_partially_open_thumb_index_closed": 107
+    "thumb_pinky_partially_open_index_middle_ring_closed": 108
+    "thumb_middle_open_index_ring_partially_open_pinky_closed": 109
+    "thumb_pinky_open_index_middle_ring_closed": 110
+    "thumb_open_index_middle_ring_partially_open_pinky_closed": 111
+    "thumb_pinky_open_ring_partially_open_index_middle_closed": 112
+    "thumb_middle_ring_open_pinky_partially_open_index_closed": 113
+    "thumb_index_middle_open_pinky_partially_open_ring_closed": 114
+    "thumb_open_middle_ring_partially_open_index_pinky_closed": 115
+    "thumb_open_middle_partially_open_index_ring_pinky_closed": 116
+    "thumb_pinky_open_index_ring_partially_open_middle_closed": 117
+    "thumb_ring_pinky_open_index_middle_closed": 118
+    "thumb_index_middle_ring_open_pinky_closed": 119
+    "index_middle_open_thumb_ring_partially_open_pinky_closed": 120
+    "index_middle_open_thumb_partially_open_ring_pinky_closed": 121
+    "thumb_pinky_open_middle_ring_partially_open_index_closed": 122
+    "thumb_pinky_open_index_partially_open_middle_ring_closed": 123
+    "none": 124
+    
+    # 'open': 0
+    # 'closed': 1
+    # 'thumb_alone_open': 2
+    # 'index_finger_open': 3
+    # 'partially_open': 4
+    # 'index_and_thumb_alone_open': 5
+    # 'index_and_thumb_L_open': 5
+    # # 'middle_and_index_open': 6
+    # # 'grip': 7
+    # # 'index_thumb_middle_cup_c': 8
+    # # 'index_thumb_middle_alone_open': 9
+    # 'curved_closed': 6
+    # 'fully_open': 7
+    # # 'index_and_thumb_C_open': 12
+    # 'pinch': 8
+    # 'partially_joined': 9
+
+
+  right_finger_closeness_to_face:
+    "eyes": 0
+    "ears": 1
+    "nose": 2
+    "lips": 3
+    "chin": 4
+    "cheeks": 5
+    "none": 6
+    "hair": 7
+    "forehead": 8
+
+  left_arm_folded:
+    'partially_folded': 0
+    'folded': 1
+    'rest': 2
+    'stretched': 3
+    "none" : 4
+
+  left_forearm_orientation:
+    "horizontal": 0
+    "vertical": 1
+    "lowerdiagonal": 2
+    "upperdiagonal": 3
+    "none" : 4
+
+  left_elbow_orientation:
+    "horizontal": 0
+    "vertical": 1
+    "lowerdiagonal": 2
+    "upperdiagonal": 3
+    "none" : 4
+
+  left_hand_position_along_body:
+    'chest': 0
+    'face': 1
+    'abdomen': 2
+    'belowabdomen': 3
+    'neck': 4
+    "none" : 5
+
+  left_fingertips_orientation:
+    "thumb_index_middle_ring_pinky_open": 0
+    "thumb_open_index_middle_ring_pinky_partially_open": 1
+    "index_middle_ring_pinky_open_thumb_closed": 2
+    "thumb_index_middle_ring_pinky_closed": 3
+    "index_middle_ring_open_pinky_partially_open_thumb_closed": 4
+    "index_middle_ring_pinky_open_thumb_partially_open": 5
+    "thumb_index_middle_open_ring_pinky_partially_open": 6
+    "thumb_middle_open_index_ring_pinky_partially_open": 7
+    "index_middle_ring_pinky_partially_open_thumb_closed": 8
+    "index_open_thumb_middle_ring_pinky_partially_open": 9
+    "thumb_index_middle_ring_open_pinky_partially_open": 10
+    "thumb_index_middle_ring_pinky_partially_open": 11
+    "middle_ring_pinky_open_thumb_index_partially_open": 12
+    "thumb_pinky_open_index_middle_ring_partially_open": 13
+    "thumb_ring_pinky_open_middle_partially_open_index_closed": 14
+    "index_pinky_partially_open_thumb_middle_ring_closed": 15
+    "thumb_index_ring_pinky_open_middle_partially_open": 16
+    "middle_ring_pinky_partially_open_thumb_index_closed": 17
+    "thumb_index_middle_pinky_open_ring_partially_open": 18
+    "middle_pinky_open_index_ring_partially_open_thumb_closed": 19
+    "index_middle_open_ring_pinky_partially_open_thumb_closed": 20
+    "thumb_index_pinky_open_middle_ring_partially_open": 21
+    "pinky_open_index_middle_ring_partially_open_thumb_closed": 22
+    "middle_ring_pinky_open_index_partially_open_thumb_closed": 23
+    "ring_pinky_open_middle_partially_open_thumb_index_closed": 24
+    "middle_ring_open_index_pinky_partially_open_thumb_closed": 25
+    "index_middle_pinky_open_ring_partially_open_thumb_closed": 26
+    "index_ring_pinky_open_middle_partially_open_thumb_closed": 27
+    "middle_ring_open_pinky_partially_open_thumb_index_closed": 28
+    "index_partially_open_thumb_middle_ring_pinky_closed": 29
+    "middle_ring_partially_open_thumb_index_pinky_closed": 30
+    "ring_pinky_open_index_middle_partially_open_thumb_closed": 31
+    "index_open_middle_ring_pinky_partially_open_thumb_closed": 32
+    "thumb_index_open_middle_ring_pinky_partially_open": 33
+    "thumb_ring_open_index_middle_pinky_partially_open": 34
+    "middle_open_index_ring_pinky_partially_open_thumb_closed": 35
+    "thumb_index_middle_open_pinky_partially_open_ring_closed": 36
+    "index_pinky_open_middle_ring_partially_open_thumb_closed": 37
+    "middle_open_index_pinky_partially_open_thumb_ring_closed": 38
+    "middle_open_index_partially_open_thumb_ring_pinky_closed": 39
+    "index_middle_open_thumb_ring_pinky_closed": 40
+    "index_middle_open_ring_partially_open_thumb_pinky_closed": 41
+    "middle_open_index_ring_partially_open_thumb_pinky_closed": 42
+    "index_middle_open_thumb_partially_open_ring_pinky_closed": 43
+    "thumb_partially_open_index_middle_ring_pinky_closed": 44
+    "thumb_open_index_middle_ring_pinky_closed": 45
+    "ring_pinky_open_thumb_index_middle_closed": 46
+    "thumb_open_index_partially_open_middle_ring_pinky_closed": 47
+    "index_open_thumb_pinky_partially_open_middle_ring_closed": 48
+    "thumb_open_pinky_partially_open_index_middle_ring_closed": 49
+    "thumb_open_index_middle_partially_open_ring_pinky_closed": 50
+    "thumb_ring_pinky_open_index_middle_partially_open": 51
+    "thumb_middle_ring_pinky_open_index_partially_open": 52
+    "thumb_pinky_open_index_middle_ring_closed": 53
+    "index_middle_pinky_partially_open_thumb_ring_closed": 54
+    "pinky_partially_open_thumb_index_middle_ring_closed": 55
+    "middle_ring_open_thumb_index_pinky_partially_open": 56
+    "index_ring_pinky_open_thumb_middle_partially_open": 57
+    "ring_open_thumb_index_middle_pinky_partially_open": 58
+    "thumb_open_index_middle_ring_partially_open_pinky_closed": 59
+    "thumb_index_middle_partially_open_ring_pinky_closed": 60
+    "middle_open_thumb_index_partially_open_ring_pinky_closed": 61
+    "ring_pinky_open_thumb_index_middle_partially_open": 62
+    "thumb_middle_ring_open_index_partially_open_pinky_closed": 63
+    "middle_ring_open_thumb_index_partially_open_pinky_closed": 64
+    "middle_open_thumb_index_ring_partially_open_pinky_closed": 65
+    "thumb_index_middle_ring_partially_open_pinky_closed": 66
+    "pinky_open_thumb_index_middle_ring_partially_open": 67
+    "thumb_open_index_middle_pinky_partially_open_ring_closed": 68
+    "index_ring_pinky_partially_open_thumb_middle_closed": 69
+    "index_open_thumb_middle_ring_pinky_closed": 70
+    "index_middle_partially_open_thumb_ring_pinky_closed": 71
+    "pinky_open_ring_partially_open_thumb_index_middle_closed": 72
+    "ring_pinky_partially_open_thumb_index_middle_closed": 73
+    "index_middle_open_pinky_partially_open_thumb_ring_closed": 74
+    "thumb_index_partially_open_middle_ring_pinky_closed": 75
+    "thumb_index_open_middle_ring_pinky_closed": 76
+    "thumb_index_open_middle_partially_open_ring_pinky_closed": 77
+    "index_open_middle_partially_open_thumb_ring_pinky_closed": 78
+    "thumb_open_index_pinky_partially_open_middle_ring_closed": 79
+    "index_open_ring_pinky_partially_open_thumb_middle_closed": 80
+    "index_open_thumb_middle_pinky_partially_open_ring_closed": 81
+    "index_open_thumb_middle_partially_open_ring_pinky_closed": 82
+    "thumb_index_open_middle_pinky_partially_open_ring_closed": 83
+    "index_open_middle_ring_partially_open_thumb_pinky_closed": 84
+    "index_open_middle_pinky_partially_open_thumb_ring_closed": 85
+    "index_middle_ring_open_thumb_pinky_closed": 86
+    "thumb_open_ring_pinky_partially_open_index_middle_closed": 87
+    "middle_partially_open_thumb_index_ring_pinky_closed": 88
+    "index_open_thumb_partially_open_middle_ring_pinky_closed": 89
+    "index_open_pinky_partially_open_thumb_middle_ring_closed": 90
+    "index_open_thumb_middle_ring_partially_open_pinky_closed": 91
+    "thumb_index_open_middle_ring_partially_open_pinky_closed": 92
+    "thumb_ring_open_index_middle_partially_open_pinky_closed": 93
+    "index_middle_open_thumb_ring_pinky_partially_open": 94
+    "ring_pinky_open_thumb_partially_open_index_middle_closed": 95
+    "thumb_middle_ring_pinky_open_index_closed": 96
+    "thumb_ring_open_middle_pinky_partially_open_index_closed": 97
+    "thumb_pinky_partially_open_index_middle_ring_closed": 98
+    "thumb_pinky_open_middle_ring_partially_open_index_closed": 99
+    "thumb_pinky_open_ring_partially_open_index_middle_closed": 100
+    "thumb_index_ring_open_middle_pinky_partially_open": 101
+    "index_middle_ring_open_thumb_pinky_partially_open": 102
+    "thumb_index_middle_ring_open_pinky_closed": 103
+    "thumb_index_middle_open_ring_partially_open_pinky_closed": 104
+    "thumb_index_pinky_partially_open_middle_ring_closed": 105
+    "thumb_index_open_pinky_partially_open_middle_ring_closed": 106
+    "thumb_index_middle_open_ring_pinky_closed": 107
+    "thumb_middle_ring_open_index_pinky_partially_open": 108
+    "none": 109
+
+    
+    # 'open': 0
+    # 'closed': 1
+    # 'thumb_alone_open': 2
+    # 'index_finger_open': 3
+    # 'partially_open': 4
+    # 'index_and_thumb_open': 5 
+    # 'index_and_thumb_alone_open': 5 #index_and_thumb_alone_open changed to index_and_thumb_open
+    # 'index_and_thumb_L_open': 5
+    # 'middle_and_index_open': 6
+    # 'grip': 7
+    # 'index_thumb_middle_cup_c': 8
+    # 'index_thumb_middle_alone_open': 9
+    # 'curved_closed': 10
+    # 'fully_open': 11
+    # 'index_and_thumb_C_open': 12
+
+  left_fingers_joined:
+    'joined': 0
+    'notjoined': 1
+    "none" : 2
+
+  left_palm_position:
+    "towards_body": 0
+    "upwards": 1
+    "away_from_body": 2
+    "downwards": 3
+    "towards_left": 4
+    "towards_right": 5
+    # "each_other": 6
+    "none" : 6
+
+  left_finger_closeness_to_face:
+    "eyes": 0
+    "ears": 1
+    "chin": 2
+    "cheeks": 3
+    "none": 4
+    "hair": 5
+    "forehead": 6
+    "lips" : 7
+    "nose" : 8
+
+  hands_involved:
+    "one": 0
+    "two": 1
+    "none": 2
+
+  joined_hand_orientation:
+    "joined": 0
+    "notjoined": 1
+    "overlap": 2
+    "crossoverlap": 3
+
+  relative_hand_height:
+    "right_hand_above": 0
+    "right_hand_below": 1
+    "rest": 3
+    "none": 2
+
+  hand_synchronization:
+    "synchronous": 0
+    "asynchronous": 1
+    "rest": 2
+    "none" : 3
